@@ -1,0 +1,127 @@
+GI AND NEUROLOGICAL RED TIDE ANALYSIS
+Florida Gulf Coast, 2013–2023
+
+Run in Spyder
+
+1. Extract this ZIP. Keep Code and Prepared_Data together. Use the same
+   Spyder Python environment and Red Tide Data folder as the respiratory
+   models. If the environment needs packages, use Code/requirements.txt:
+       python -m pip install -r requirements.txt
+   Keep one XGBoost distribution in the environment. If full XGBoost 3.x
+   is already installed, omit the xgboost-cpu line when installing dependencies.
+
+2. Open Code/Run_GI_Models_Spyder.py and press F5. Then open
+   Code/Run_Neurological_Models_Spyder.py and press F5. Each runs ED and
+   inpatient analyses with DLNM and Poisson XGBoost for the 5, 10 and 20 km
+   shoreline thresholds. Each threshold includes ZIP population centroids
+   within that distance of the Gulf shoreline. The three cohorts can overlap.
+
+   Both scripts use the same settings at the top of the file:
+   DATA           The project Data folder. Change it if you moved your data.
+                  RED_TIDE_DATA_ROOT can also set the path.
+   ACTION         "run" fits the models and exports figures.
+                  "audit" checks sources, joins and eligible ZIP-quarters.
+   SETTINGS       ("ED", "IN"). Use ("ED",) or ("IN",) to run one setting.
+   MODELS         ("DLNM", "XGBoost"). Use a one-item tuple to fit one method.
+   BANDS_KM       (5, 10, 20). Use (10,) or another one-item tuple to run one band.
+   THREADS        Four by default. Adjust for your machine.
+   MIN_BLOOM_DAYS One sampled day per quarter by default, matching respiratory.
+   DLNM_EXTRA_ADJUSTERS
+                  Empty for the primary DLNM. To fit an air-pollution
+                  sensitivity, use ("ozone_ppb", "pm25_ug_m3") and compare
+                  coverage with the primary fit. Added adjusters require
+                  complete covariate data for the fitted ZIP-quarters.
+   WRITE_PREDICTIONS
+                  False by default. Leave it off unless the output location
+                  is approved for ZIP-quarter counts and predictions.
+
+Inputs reused from the respiratory project
+
+• All-patient count/coverage file
+  FDOH Data/Redtide Related Diseases 1116/PRODUCTION_RUN/02_Reports/
+  Study_ZIP_and_Reference_County_Counts.csv
+• Selected diagnosis count file
+  FDOH Data/Extracted Diseases 1123/Selected_Red_Tide_ZIP_Counts/
+  Selected_Records_by_ZIP_Quarter.csv
+  Required GI and neurological fields are gi_ed_records, gi_in_records,
+  neurological_ed_records and neurological_in_records. The loader also reads
+  the two existing respiratory columns for source reconciliation. If you only
+  have Selected_Records_by_ZIP.csv, use the original
+  Count_Selected_Red_Tide_Records_By_ZIP_Spyder.py to create the quarterly file
+  from the six workbooks. The ZIP-only file is an optional cross-check.
+• Quarterly_Selected_Record_Counts.csv from the original extraction reporting
+  folder. Keep it at the same relative path used by the respiratory models:
+  FDOH Data/Final Redtide Related Diseases 1118/_Selected_Source_Work/
+  6d4c2592f464b1c8/Reports/Quarterly_Selected_Record_Counts.csv
+  If it lives elsewhere, update EXTRACTION_RELATIVE in red_tide_health.py.
+• The 392-ZIP / 23-county roster and the FDOH study population denominator
+  workbook. The latter is normally in FDOH Data/Extracted Diseases 1123.
+  The package includes the original cohort and PRISM tables as fallbacks.
+• Prepared shoreline distance, ZIP-day bloom at all three bands, ERA5 wind,
+  station-derived ozone and PM2.5, and their preparation status file in
+  ML Models/Prepared Respiratory Inputs. If these are missing, use the installer
+  from your existing respiratory package once and rerun this analysis. Keep the
+  original ZIP population centroid and shore direction files alongside them
+  in Red_Tide_ZIP_Geography_Inputs so provenance checks can run.
+
+How counts enter the models
+
+Counts refer to records in the existing selected diagnosis extract. They
+represent ZIP-quarter ED visits and inpatient discharges as captured by the
+extract, before encounter deduplication. A diagnosis group can overlap another
+group, so do not add their counts to calculate unique encounters. Population
+person-time is the model offset. The all-patient file establishes source
+observation and provides a reconciliation check. Within a reconciled setting-
+quarter, positive all-patient counts permit an implicit zero when the selected
+count is blank or absent. With a missing reference quarter, only otherwise
+consistent positive selected counts with observed all-patient counts are
+eligible. Source count conflicts and mismatches are excluded. If present,
+References/GI_ED_selected_extract_Reporting.csv or its GI_IN,
+Neurological_ED, or Neurological_IN counterpart further restricts coverage.
+Use residence_zip, year, quarter and reporting_complete in that file.
+
+What the scripts fit
+
+DLNM
+  Negative-binomial log-link model with a population-time offset. A common
+  natural-spline basis is used for bloom in the current and previous quarters,
+  with separate coefficients by lag. Adjustments are ZIP fixed effects,
+  quarter seasonality, secular time, 2020–2021, temperature and precipitation.
+  Results include current, previous and joint contrasts with pointwise 95%
+  county-clustered intervals. Sensitivity fits use a same-quarter spline,
+  linear two-lag model, Poisson model and current-quarter wind modification
+  where supported. A joint contrast varies exposure in both consecutive
+  quarters while the outcome stays in the current quarter.
+
+Poisson XGBoost
+  Retrospective selected-record predictions. Fits use a log population-time
+  base margin and rolling validation through 2021. The eight quarters of
+  2022–2023 form the temporal holdout. The seasonal-rate benchmark, baseline
+  XGBoost, environmental XGBoost and bloom-added XGBoost use common holdout
+  rows within each band. This version follows the respiratory XGBoost use of
+  contemporaneous bloom and environmental measurements. The feature lists
+  for each fit are saved in the model encoding JSON files. PM2.5, ozone and
+  other optional predictors are used when prepared and available in the
+  development data. Holdout errors and calibration are predictive measures.
+
+Where to find results
+
+Data/ML Models/GI_Neurological_Models/
+  GI_ED_DLNM, GI_IN_DLNM, Neurological_ED_DLNM, Neurological_IN_DLNM
+  GI_ED_XGBoost, GI_IN_XGBoost, Neurological_ED_XGBoost, Neurological_IN_XGBoost
+
+Each has dated model or audit folders. Read the batch status CSV for failures.
+Each run includes run_settings.json with the selected outcome, paths and
+software versions. Audit files include quarter_coverage.csv, source_join_audit.csv,
+health_source_quarter_audit.csv, health_zip_quarter_audit.csv,
+selected_zip_totals_audit.csv, shoreline_cohort_audit.csv,
+denominator_cohort_review.csv and covariate_nonmissing_by_year.csv.
+
+DLNM fit data are in rate_ratio_curves.csv, rate_ratio_contrasts.csv and
+model_fit_status.csv. XGBoost metrics are in heldout_metrics.csv,
+heldout_calibration.csv and bloom_added_predictive_value.csv.
+
+A run with all three bands exports combined PDF/PNG figures under each
+model's Combined_Figures folder. The DLNM plot shows each band’s fitted
+reference if they differ. Keep the run folders and numerical CSVs with
+the figures so the results can be traced to their fits.

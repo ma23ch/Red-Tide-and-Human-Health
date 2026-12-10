@@ -1,0 +1,106 @@
+FLORIDA GULF COAST RESPIRATORY MODELS AND FIGURES
+January 2013 through December 2023
+
+MODEL SCRIPTS
+
+Respiratory_ED_DLNM_Spyder.py
+Respiratory_IN_DLNM_Spyder.py
+Respiratory_ED_XGBoost_Poisson_Spyder.py
+Respiratory_IN_XGBoost_Poisson_Spyder.py
+
+The package also includes the source preparer, prepared wind, bloom and
+shoreline inputs for 5, 10 and 20 km, the county-quarter PRISM table,
+the 392-ZIP roster, ZIP-quarter ozone and PM2.5 station assignments,
+and Make_Respiratory_Results_Figures_Spyder.py.
+
+SETUP
+
+1. Extract the entire ZIP under Data\ML Models. Keep Code and Prepared_Data
+   in the same extracted folder. See Code\requirements.txt for packages
+   used by the model and figure scripts.
+
+2. Open Code\Install_Prepared_Respiratory_Inputs_Spyder.py and press F5.
+   It checks the project's ZIP_Population_Centroids.csv and
+   ZIP_Shore_Directions.csv, then installs the prepared wind, bloom,
+   shoreline distances, ozone, and PM2.5 tables. The installer uses the
+   Python standard library.
+
+3. The models use the bundled Study_Cohort_392.csv and county-quarter
+   PRISM table when a project copy is unavailable. The roster covers
+   all 392 residence ZIPs in 23 counties. The whole-ZCTA condition,
+   shoreline band and outcome eligibility still apply. For a custom
+   reviewed roster, save the 392-row county crosswalk under
+   Data\County\StudyCounties\Study_Cohort_392.csv.
+   The four scripts read the hospital and denominator inputs from your
+   project folders. Their exact source paths are in Code\START_HERE.txt.
+
+4. Start with Respiratory_ED_DLNM_Spyder.py and SHORELINE_BAND_KM = 10.
+   Run ACTION = "audit" and review quarter_coverage.csv. Then set
+   ACTION = "run". The other three scripts use the same workflow.
+   Keep the health profile consistent with the outcome definition and
+   use the same band when comparing results across models.
+
+5. Open Code\Make_Respiratory_Results_Figures_Spyder.py and press F5 after
+   fitting. The exporter checks all three shoreline bands by default.
+   set SHORELINE_BAND_KM to a single distance if needed. Match PROFILE to
+   the model runs or set RUN_FOLDER to one specific run. Open the Figures
+   subfolder in the relevant run folder for the PDF and PNG exports.
+
+6. The Results_By_Shoreline_Band folder contains the completed study fits
+   at 5, 10, and 20 km, with summary tables and figures.
+
+
+DISTANCE AND MATCHING
+
+The bands are cumulative, so the 10 km set contains the 5 km set.
+Distance is measured from the point to the nearest Florida Gulf shoreline
+line in Florida Albers (EPSG:6439). An exclusive ring column is also
+included for tables or maps. A ZIP uses its 2020 population-weighted
+centroid. A Gulf water sample uses its measured coordinates. Both must
+meet the selected shoreline distance threshold. Samples contribute to a
+ZIP only when their snapped shoreline location is within 10 km of the ZIP's
+snapped shoreline location. This is a fixed local matching rule across
+the three shoreline bands. It is straight-line distance between shoreline locations.
+Daily exposures are arithmetic means of the matched concentration counts.
+The model continues to average log(1 + concentration) over sampled days
+within each quarter. A sampled zero is counted, and unsampled days are unknown.
+
+The shoreline is the Florida DEP version of NOAA's Composite Shoreline.
+The source ArcGIS service was queried in Florida Albers with a 10 m
+generalization tolerance. Linework was screened using the NWS coastal
+marine polygons dated April 16, 2026. The screen retains lines in Gulf
+water or within one of four proximity thresholds (50, 100, 250 and
+500 m), outside the equivalent Atlantic, Hawk Channel and Straits of
+Florida exclusion threshold. The same reference shoreline is applied
+throughout 2013–2023. The resulting linework is in WGS 84 GeoJSON for GIS.
+Load the supplied linework and build cumulative 5,000, 10,000 and 20,000 m
+buffers in EPSG:6439 to display the bands.
+
+WIND CHECK
+
+All 11 attached ERA5 archives contain hourly 10 m U and V components. The
+attached files cover all 96,408 UTC hours from 2013 through 2023. Data have
+been sampled at the ERA5 cells nearest to the uploaded ZIP centroids.
+Analyses use the appropriate local Eastern or Central day length.
+December 31, 2023 is a partial local day because the source ends at
+23:00 UTC, so its daily mean is blank. The raw grid-day file contains
+mean eastward and northward wind and mean hourly wind speed.
+Use ZIP-to-grid lookup on grid_id and timezone for those audit tables.
+Run ACTION = "wind" again after editing ZIP_Shore_Directions.csv so the
+daily projections use those edits. The preparer records fingerprints
+for the directions and centroid files. The models check them and report
+mismatches in their input status.
+For manual bearing edits, the directions builder remains available.
+Filter review_priority = review_geometry in the wind coverage table
+to locate GIS estimates flagged for checking.
+
+SOURCES
+
+NOAA Composite Shoreline, Florida DEP
+https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/41
+NOAA/NWS coastal marine zone boundaries
+https://www.weather.gov/gis/MarineZones
+Florida FWC Karenia brevis monitoring database
+https://myfwc.com/research/redtide/monitoring/database/
+ERA5 hourly single-level reanalysis, 10 m wind
+https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
