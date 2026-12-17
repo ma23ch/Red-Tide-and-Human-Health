@@ -1,4 +1,4 @@
-[Download the comprehensive public reproducibility ZIP](https://github.com/ma23ch/Red-Tide-and-Human-Health/releases/download/public-reproducibility-2026-12-17/Red_Tide_Public_Reproducibility_Package.zip). Extract the ZIP before using the paths and commands below. The prior code-only ZIP and frozen reference are preserved. This public ZIP contains prepared environmental and geographic data, code and synthetic verification outputs, never restricted health inputs.
+[Download the comprehensive public reproducibility ZIP](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/main/Red_Tide_Public_Reproducibility_Package.zip). Extract the ZIP using 7-Zip or Python 3.12 (e.g. `python -m zipfile -e Red_Tide_Public_Reproducibility_Package.zip .`) before using the paths and commands below. Large CSVs use lossless ZIP-LZMA compression. The prior code-only ZIP and frozen reference are preserved. This public ZIP contains prepared environmental and geographic data, code and synthetic verification outputs, never restricted health inputs.
 
 # Reviewer guide — original manuscript and exploratory predictive extension
 

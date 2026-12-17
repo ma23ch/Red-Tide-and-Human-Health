@@ -4,14 +4,20 @@ Companion reproducibility materials for *Red Tide Exposure and Quarterly Healthc
 
 ## Download and run
 
-- [Comprehensive public reproducibility ZIP](https://github.com/ma23ch/Red-Tide-and-Human-Health/releases/download/public-reproducibility-2026-12-17/Red_Tide_Public_Reproducibility_Package.zip) — revised model code, prepared public-source environmental and population/geography inputs, model design, simulated verification examples, README, reviewer guide, data provenance and integrity manifest.
+- [Comprehensive public reproducibility ZIP](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/main/Red_Tide_Public_Reproducibility_Package.zip) — revised model code, prepared public-source environmental and population/geography inputs, model design, simulated verification examples, README, reviewer guide, data provenance and integrity manifest.
 - [Reviewer guide](REVIEWER_GUIDE.md) — public checks, access-controlled verification and exploratory predictive extension.
 - [Previous code-only reviewer-resolution archive](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/434b345b787f8a2c8754cbf36fd41234c7d67b99/Red_Tide_Public_Code_Reviewer_Resolution.zip).
 - [Original frozen submission code archive](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/4c8ac80da6b43b798c2102400470520418f26eaf/Red%20Tide%20Project%20Code.zip). The archived revision remains the reference for the original manuscript analyses.
 
-Release archive SHA-256: `dfdc73d9213e3b86fcac8cfee1c4378cad6c9e26774b3b109747a76109466984`.
+Archive SHA-256: `346b7e29ae9b4d85ea611a79df02c62e5b98e83e139ae49eb01dc4afb2290e61`.
 
-Extract the comprehensive public ZIP. Run the archive integrity check first:
+Extract the comprehensive public ZIP with 7-Zip or Python 3.12 (large CSVs use lossless ZIP-LZMA compression, which some native ZIP viewers do not support). From the directory containing the downloaded file: 
+
+```bash
+python -m zipfile -e Red_Tide_Public_Reproducibility_Package.zip .
+```
+
+Enter the extracted folder. Run the archive integrity check first:
 
 ```bash
 python Verify_Public_Package.py
