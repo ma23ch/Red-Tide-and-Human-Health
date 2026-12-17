@@ -6,8 +6,8 @@ Companion reproducibility materials for *Red Tide Exposure and Quarterly Healthc
 
 - [Comprehensive public reproducibility ZIP](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/main/Red_Tide_Public_Reproducibility_Package.zip) — revised model code, prepared public-source environmental and population/geography inputs, model design, simulated verification examples, README, reviewer guide, data provenance and integrity manifest.
 - [Reviewer guide](REVIEWER_GUIDE.md) — public checks, access-controlled verification and exploratory predictive extension.
-- [Previous code-only reviewer-resolution archive](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/434b345b787f8a2c8754cbf36fd41234c7d67b99/Red_Tide_Public_Code_Reviewer_Resolution.zip).
-- [Original frozen submission code archive](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/4c8ac80da6b43b798c2102400470520418f26eaf/Red%20Tide%20Project%20Code.zip). The archived revision remains the reference for the original manuscript analyses.
+
+The comprehensive ZIP is the only current downloadable package on `main`; the superseded archive files have been removed from the current branch. Prior commits are retained for scientific version traceability.
 
 Archive SHA-256: `346b7e29ae9b4d85ea611a79df02c62e5b98e83e139ae49eb01dc4afb2290e61`.
 
@@ -59,4 +59,4 @@ Public contents were constructed by allowlist. The complete original prepared st
 
 The original XGBoost underperformed historical seasonal climatology. The new respiratory-only extension tests log seasonal expected-count offsets, ZIP-level features, strictly calendar-based lags, expanding validation, 50 parameter candidates and shrinkage including a zero-correction fallback. The 2022–2023 scores had already been inspected; these analyses are retrospective and exploratory, not an independent prospective forecast, and healthcare reporting-time availability is not established. The XGBoost 3.4.1 historical reference vs verified 3.1.3 cross-version seed difference remains an open reproducibility issue.
 
-Use the original archived code for the original manuscript estimates and the comprehensive public version for the added methodology, public-source inputs and reproducibility workflow. Cite the identified repository commit and data providers.
+For original manuscript replication, use the original workflow identified in the comprehensive package and the authorized study inputs; use the comprehensive public version for the added methodology, public-source inputs and reproducibility workflow. Cite the identified repository commit and data providers.
