@@ -1,4 +1,4 @@
-[Download the comprehensive public reproducibility ZIP](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/main/Red_Tide_Public_Reproducibility_Package.zip). Extract the ZIP using 7-Zip or Python 3.12 (e.g. `python -m zipfile -e Red_Tide_Public_Reproducibility_Package.zip .`) before using the paths and commands below. Large CSVs use lossless ZIP-LZMA compression. The prior code-only ZIP and frozen reference are preserved. This public ZIP contains prepared environmental and geographic data, code and synthetic verification outputs, never restricted health inputs.
+[Download the comprehensive public reproducibility ZIP](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/main/Red_Tide_Public_Reproducibility_Package.zip). Extract the ZIP using 7-Zip or Python 3.12 (e.g. `python -m zipfile -e Red_Tide_Public_Reproducibility_Package.zip .`) before using the paths and commands below. Large CSVs use lossless ZIP-LZMA compression. Version 1.1.0 (December 17, 2026). The sole current public ZIP includes both the original reference workflow and separate exploratory extension. Prior source commits remain traceable. This public ZIP contains prepared environmental and geographic data, code and synthetic verification outputs, never restricted health inputs.
 
 # Reviewer guide — original manuscript and exploratory predictive extension
 
@@ -22,7 +22,7 @@ python3.12 -m venv .venv-review
 .venv-review/bin/python -m pip install -r Code/manuscript/requirements_verified.txt
 .venv-review/bin/python Code/manuscript/review.py public
 ```
-Spyder: choose the compatible Python environment and open `Run_Public_Review_Spyder.py`. Alternatively, open `Code/manuscript/review.py`. Run the entire file using F5. Default `MODE="public"`. The workflow runs the original nine tests, ten new hybrid-feature tests, original synthetic example, rounded-reference graphical abstract and a separate synthetic seasonal-offset model with four tuning candidates. The public launcher writes new checksummed outputs and logs under `public_runs/`; the code entry point defaults to `Code/manuscript/examples/`. No protected records are required.
+Spyder: choose the compatible Python environment and open `Run_Public_Review_Spyder.py`. Alternatively, open `Code/manuscript/review.py`. Run the entire file using F5. Default `MODE="public"`. The workflow runs the original nine tests, ten new hybrid-feature tests, original synthetic example, rounded-reference graphical abstract and a separate synthetic seasonal-offset model with four tuning candidates. The public launcher writes new checksummed outputs and logs under `public_runs/`; run `python Code/manuscript/independent_validation/Test_Independent_Validation.py` separately for seven synthetic validation-contract tests; the code entry point defaults to `Code/manuscript/examples/`. No protected records are required.
 
 ## 2. Authorized independent verification
 
@@ -38,18 +38,26 @@ python Code/manuscript/review.py refit --source "/approved/study/ML Models(5).zi
 
 `render` reproduces 16 graphics and 15 table blocks from archived summaries; Figure 1 remains a separate GIS asset. `refit` reconstructs 18 study samples and checks all 14 output CSVs against the reference. It stops if any field exceeds tolerance; discrepancies are not silently overwritten. `complete.json` signifies successful completion of the requested mode, not validation of another environment or clinical efficacy. Original `Code/manuscript/run.py` remains available; see `Code/manuscript/METHODS.md` and `Code/manuscript/OUTPUTS.md`.
 
-### Results of the executed reviewer checks (December 16, 2026)
+### Results of the executed reviewer checks (December 17, 2026)
 
-| Verification | Observed outcome |
+The original historical reference environment is now verified afresh: Python 3.12.16, XGBoost CPU 3.4.1, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0. Source fingerprint matched the original prepared archive.
+
+| Verification | Fresh observed outcome |
 | --- | --- |
-| Public tests | 19/19 passed, with original and hybrid synthetic exercises completed |
-| Original reference table blocks | 15/15 matched |
-| Original rendering | 16 graphics rendered |
+| Public original and exploratory extension tests | 19/19 passed; original and hybrid synthetic exercises completed |
+| Additional independent validation contract tests | 7/7 passed (simulated data only) |
+| Original reference and candidate table blocks | 15/15 matched in each |
+| Original rendering | 16 PDF and 16 PNG graphics rendered; separate GIS Figure 1 not reproduced |
 | Independent scalar prediction metrics | 1,080/1,080 within absolute tolerance 1e-6 |
-| Full refit (18 diagnosis/setting/shoreline cohorts) | 13/14 output CSVs exactly matched as parsed values; seed-sensitivity CSV differed |
-| Identical-environment seed repeats | 20/20 model–seed pairs reproduced predictions and model bytes exactly |
+| Full refit (18 diagnosis/setting/shoreline cohorts) | **14/14 parsed CSVs exactly matched; maximum parsed numeric difference 0** |
+| Historical seed comparisons | 20/20 archived deviance values exact, paired percentage-point differences zero |
+| Repeated models at identical seeds | 20/20 prediction vectors and serialized models exact |
+| Full-refit receipt | All 66 recorded file hashes checked |
+| Recreated parameter candidate list | 50/50 matched seeded generator |
 
-These checks use authorized prepared healthcare inputs. They establish analytic reconstruction and numerical verification, not independent re-extraction of the restricted source records, prospective predictive validation, or healthcare reporting-time availability. Keep underlying data and the private audit evidence in approved storage. The cross-environment seed discrepancy remains explicitly open.
+The prior December 16 audit using XGBoost 3.1.3 matched 13/14 CSVs: the historical seed-sensitivity file differed, despite 20/20 identical within-environment repeats. The fresh 3.4.1 audit resolves historical reference reproducibility while preserving the cross-version distinction. The study's prepared archive, independent calculation workbook, full refit outputs, matrix and seed receipts, and healthcare reconciliation evidence remain in controlled storage; see Research Ethics and Data Availability. Prepared-source verification is not independent primary AHCA encounter-record extraction, prospective prediction validation, or proof of reporting-time availability.
+
+To reproduce original numerical results in a separate reference environment, install `Code/manuscript/requirements.txt` rather than `requirements_verified.txt` and run the authorized and strict refit commands above. The 3.1.3 file remains appropriate for the exploratory hybrid only. See `Verification/20261217_Reference_Environment/Reference_Audit_Summary.json`.
 
 ## 3. Reference comparisons (original manuscript)
 
@@ -62,9 +70,9 @@ These checks use authorized prepared healthcare inputs. They establish analytic 
 
 Joint contrast sets both lag 0 and lag 1 to the specified intensity vs both zero. The 75th percentile is primary; the 90th percentile is exploratory. These values are from the previously reviewed manuscript, not new hybrid estimates.
 
-## 4. Reproducibility caveat and investigation
+## 4. Historical seed discrepancy — reference reproduction resolved
 
-`requirements.txt` pins the historic reference XGBoost 3.4.1 environment. `requirements_verified.txt` pins the independently exercised XGBoost 3.1.3 CPU environment. They are intentionally different. Use the historic environment when comparing against the historic random-seed results, and keep full receipts for both; never blend historical saved-booster results with new seed refits or relabel one as the other. The current full-refit workflow reruns all model families, whereas the targeted seed audit isolates the original 10-km ED paired settings, inputs and predictions. Repeatability on one environment does not guarantee identity between versions, compiler builds or hardware. A version-only controlled rerun with identical matrices and dependency versions is still needed to establish the cause of the historical seed mismatch.
+The new controlled audit reproduces the original 3.4.1 seed series exactly in the tested reference environment (20/20 archived deviance values, zero paired percentage-point difference). Training and test matrix fingerprints, encoding, parameters, Python, NumPy, pandas, SciPy and reported build flags matched the earlier 3.1.3 audit. Its alternate seed series is a version/build-sensitive result, not evidence of random nondeterminism within either environment. The exact internal algorithm/compiled-code cause was not isolated. Do not replace historic Table S5 values with results from 3.1.3. Preserve both full receipts and environment pins.
 
 ## 5. Separate exploratory hybrid extension
 
@@ -75,16 +83,20 @@ python Code/manuscript/review.py hybrid --source "/approved/study/ML Models(5).z
 python Code/manuscript/review.py adaptive --source "/approved/study/ML Models(5).zip" --out "/approved/study/runs" --settings ED IN --bands 10 --trials 50 --jobs 4
 ```
 
-Use `requirements_verified.txt` to match the exercised new analysis. See `Code/manuscript/hybrid/README.md`. The extension is not an independent prospective validation. The 2022–2023 scores had been inspected before the redesign. Rolling-prior-health experiments assume prior records are available; administrative release times have not been established. Stronger benchmarks (prior-year persistence and blended seasonal/prior-year rate) are shown. Report development-selected zero-weight fallback separately from the best strictly positive correction. Do not infer a causal red tide effect from prediction skill. Do not claim the gastrointestinal or neurological models were improved by the respiratory-only extension.
+Use `requirements_verified.txt` to match the exercised new analysis. See `Code/manuscript/hybrid/README.md`. The extension is not an independent prospective validation. The 2022–2023 scores had been inspected before the redesign. Rolling-prior-health experiments assume prior records are available; administrative release times have not been established. Stronger benchmarks (prior-year persistence and blended seasonal/prior-year rate) are shown. Report development-selected zero-weight fallback separately from the best strictly positive correction. Do not infer a causal red tide effect from prediction skill. Do not claim the gastrointestinal or neurological models were improved by the respiratory-only extension. Prior private results favor the fixed-history hybrid relative to fixed seasonal climatology but not universally versus stronger health-history benchmarks. Changes in features, model structure and tuning were not isolated by an ablation; the 50-trial real-data experiment was not repeated during this new reference audit.
 
-## 6. Data and documentation
+## 6. Independent temporal validation and forecast interpretation
 
-The comprehensive public package contains revised code, prepared public-source bloom, wind, air-quality, PRISM, census population/geography inputs, 50 independently generated parameter candidates, variable design inventory, synthetic verification examples and previously publicly disclosed rounded study summaries. See the archive’s `Data/PUBLIC_DATA_INVENTORY.csv` and `Data/DATA_SOURCES.md` for the allowlisted 28 data files, their provenance, column omissions and checksums. Neither the complete private source archive nor partial health records are distributed. The supplied public-source data alone cannot reproduce actual health associations or predictive performance; the access-controlled source archive is required. The reviewed archive, fitted health-derived models, ZIP-quarter counts, individual records, private predictions and unpublished aggregate study results must remain in approved storage unless the data custodian specifically approves release. Verify the `AI_USE.md` and final manuscript before submission. 
+The 2022–2023 holdout was examined before redesign and must not be relabelled independent validation. No new authorized, untouched outcome dataset or forecast-vintage covariate archive has been supplied. The design in [INDEPENDENT_VALIDATION_PROTOCOL.md](INDEPENDENT_VALIDATION_PROTOCOL.md) is ready for investigator/custodian registration before unlocking new outcomes.
 
-## 7. Public-release checks and December 17 private assembly verification
+The supplied runner fits the fixed-history respiratory ED 10-km candidate on data through 2021 only, uses the predefined 2017–2021 folds and zero-fallback rule, freezes outcome-free predictions for post-2023 quarters, and scores separately on exactly matched reconciled keys after custodian unlock. Seven synthetic tests passed; these establish the guardrail and scoring mechanics only, not empirical transfer performance. The primary baseline is fixed seasonal climatology; fixed last-training-year persistence and its prespecified blend are additional benchmarks. Dynamic health-history models require separately registered reporting-vintage and information-set comparisons. Prospective mode requires issuance before the target quarter and archived issue-time forecast covariates. Concurrent observed environmental inputs constitute retrospective prediction, even with independent health outcomes.
 
-- The 28 environmental and geographic datasets/audits were inspected against explicit approved-column definitions. Local path fields and workbook-specific crosswalk fields were removed; public environmental/population numeric values were preserved. This package intentionally excludes encounter counts, prior-utilization data, protected integrated panels, fitted health models, private numerical audit records, per-row predictions, and unpublished study-derived results.
-- In the authorized workspace, the reference check was run again: all 15 table blocks matched. The private assembly reconstructed 18 association panels, 18 prediction panels, and 6 separate lagged respiratory panels. These counts summarize the checks; the underlying data and detailed audit calculations remain private.
-- For study-independent inspection of the 50-candidate design, see `Model_Design/Predefined_50_Hyperparameter_Candidates.csv` and `Model_Design/Model_Feature_Inventory.csv`. These contain proposed parameter candidates and feature definitions, not outcome-informed tuned selections.
-- The previous synthetic verification logs and synthetic metric CSVs are in `Verification/Synthetic_Example_20261216/`. They are explicitly simulated and must not be used as study findings. Assembly did not rerun the complete tuning experiment or historical model refit.
-- To check downloaded bytes, run `Verify_Public_Package.py`. Real-data outputs from authorized runs must remain in approved storage outside the public project; the historical seed-sensitivity mismatch remains unresolved.
+## 7. Research ethics, controlled reviewer access, and author disclosure
+
+[RESEARCH_ETHICS_AND_DATA_AVAILABILITY.md](RESEARCH_ETHICS_AND_DATA_AVAILABILITY.md) documents the public/restricted boundary, an institutional authorization pathway, and the outstanding confirmation of applicable IRB/determination and agreement scope. The reviewer evidence set contains the independent spreadsheet, health analytical verification and detailed receipts, held separately for authorized users only. Contact the research team via the maintainer to arrange custodian-approved access; do not request or post private data on public GitHub. No access is granted by this guide. A public reviewer can reproduce the synthetic workflow and inspect audit counts. The protected prepared health archive and derived study outputs are not distributed.
+
+Public-source inventories and attribution are in `Data/PUBLIC_DATA_INVENTORY.csv` and `Data/DATA_SOURCES.md`. The repository includes a concise author disclosure in `Code/AI_USE.md`, citation metadata (`CITATION.cff`), version history (`CHANGELOG.md`) and MIT code license (`LICENSE`) with scope limits (`LICENSING.md`). Verify applicable ethics and data-access terms and any journal-specific disclosure before submission.
+
+## 8. Release verification
+
+Public assembly includes the 28 allowlisted public environmental and geography inputs, public-safe summary of verification counts, code and synthetic results. For integrity verification, run `Verify_Public_Package.py` after extraction. Real-data outputs belong only in approved storage outside the public project. Do not treat the manifest, synthetic examples or successful refit as independent epidemiological or clinical validation.

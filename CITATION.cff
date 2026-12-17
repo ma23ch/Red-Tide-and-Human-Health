@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this reproducibility software and identify the exact version and Git commit used. Cite the associated manuscript and original data providers separately."
+title: "Red Tide and Human Health: Florida Gulf Coast quarterly healthcare utilization reproducibility software"
+type: software
+authors:
+  - name: "Red Tide and Human Health project contributors"
+version: "1.1.0"
+repository-code: "https://github.com/ma23ch/Red-Tide-and-Human-Health"
+url: "https://github.com/ma23ch/Red-Tide-and-Human-Health"
+abstract: "Reproducibility code, public environmental and geographic inputs, synthetic tests, and audit status for the 2013–2023 Florida Gulf Coast study and exploratory respiratory prediction extension. Restricted healthcare data are not included."
+keywords:
+  - red tide
+  - Karenia brevis
+  - respiratory health
+  - seasonal climatology
+  - XGBoost
+  - reproducibility
