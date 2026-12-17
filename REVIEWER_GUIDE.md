@@ -1,58 +1,82 @@
-# Reviewer guide
+[Download the reviewer-resolution code archive](Red_Tide_Public_Code_Reviewer_Resolution.zip). Extract the ZIP before using the paths and commands below. All linked technical files are contained in the extracted archive.
+
+# Reviewer guide — original manuscript and exploratory predictive extension
 
 *Red Tide Exposure and Quarterly Healthcare Use for Respiratory, Gastrointestinal, and Neurological Conditions Along Florida’s Gulf Coast, 2013–2023*
 
-## Download and set up
+The reviewed reference is the original submission archive published at commit `4c8ac80da6b43b798c2102400470520418f26eaf`. The original GitHub guide is preserved at commit `ca233fb723601d9aaac94a6e7226c2e554f1eafd`. The revision adds verification and a separate research extension; it does not replace the frozen reference or its figures/tables.
 
-Download the [submission code archive](https://github.com/ma23ch/Red-Tide-and-Human-Health/blob/4c8ac80da6b43b798c2102400470520418f26eaf/Red%20Tide%20Project%20Code.zip) and extract it. Open a terminal in the extracted `Red-Tide-and-Human-Health` folder, which contains `manuscript/`. The reference run used Python 3.12.16.
+## 1. Start here (public, no hospital data)
 
-**Windows PowerShell**
+Run at the root of the extracted package containing `manuscript/`. Python 3.12.16 was used. Keep environments separate.
 
+Windows PowerShell:
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r manuscript/requirements.txt
-.\.venv\Scripts\python.exe -m unittest discover -s manuscript -v
-.\.venv\Scripts\python.exe manuscript/run.py demo
-.\.venv\Scripts\python.exe manuscript/run.py summary
+py -3.12 -m venv .venv-review
+.\.venv-review\Scripts\python.exe -m pip install -r manuscript/requirements_verified.txt
+.\.venv-review\Scripts\python.exe manuscript/review.py public
 ```
+Linux/macOS:
+```bash
+python3.12 -m venv .venv-review
+.venv-review/bin/python -m pip install -r manuscript/requirements_verified.txt
+.venv-review/bin/python manuscript/review.py public
+```
+Spyder: choose the compatible Python environment and open `manuscript/review.py`. Run the entire file using F5. Default `MODE="public"`. The workflow runs the original nine tests, ten new hybrid-feature tests, original synthetic example, rounded-reference graphical abstract and a separate synthetic seasonal-offset model with four tuning candidates. It writes checksummed outputs and logs under `manuscript/examples/`. No protected records are required.
 
-**Linux and macOS**
+## 2. Authorized independent verification
+
+Use data-custodian-approved local storage and the matching authorized ML Models archive. The original reference and revised pipeline never require publishing patient data.
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r manuscript/requirements.txt
-.venv/bin/python -m unittest discover -s manuscript -v
-.venv/bin/python manuscript/run.py demo
-.venv/bin/python manuscript/run.py summary
+python manuscript/review.py authorized --source "/approved/study/ML Models(5).zip" --out "/approved/study/runs"
+python manuscript/review.py render --source "/approved/study/ML Models(5).zip" --out "/approved/study/runs"
+python manuscript/review.py refit --source "/approved/study/ML Models(5).zip" --out "/approved/study/runs" --jobs 4
 ```
 
-**Spyder.** Select a Python environment that has the listed dependencies and a compatible Spyder kernel. Open `manuscript/run.py` and run the whole file with F5. The script defaults to the synthetic example. Set `MODE = "summary"` to generate the graphical abstract. The editable Word-table exporter uses the Python standard library.
+`authorized` checks every frozen reference/input digest and all 15 table block hashes, independently recomputes seasonal rates and scalar prediction metrics for all 18 samples using reconstructed panels and saved booster predictions, and conducts two identical CPU/single-thread refits at each of ten paired seeds for respiratory ED at 10 km. It records software/build information, matrix/encoding checksums, run settings, repeated-prediction identity, and comparison against the reference. The seed audit receipt and any study-derived results belong in controlled storage.
 
-## Checks available to all reviewers
+`render` reproduces 16 graphics and 15 table blocks from archived summaries; Figure 1 remains a separate GIS asset. `refit` reconstructs 18 study samples and checks all 14 output CSVs against the reference. It stops if any field exceeds tolerance; discrepancies are not silently overwritten. `complete.json` signifies successful completion of the requested mode, not validation of another environment or clinical efficacy. Original `manuscript/run.py` remains available; see `manuscript/METHODS.md` and `manuscript/OUTPUTS.md`.
 
-| Check | What to inspect |
+### Results of the executed reviewer checks (December 16, 2026)
+
+| Verification | Observed outcome |
 | --- | --- |
-| Automated tests | Nine tests exercise model fitting, lag contrasts, training and test separation, output checks, and Word export. |
-| `demo` | Simulated counts for 32 areas in eight synthetic counties. The output includes a joint-exposure plot, rate-ratio estimates, temporal validation, and held-out prediction metrics. These results illustrate the workflow using simulated data. |
-| `summary` | The graphical abstract reconstructed from rounded manuscript estimates for respiratory emergency department (ED) records within 10 km of the shoreline. |
+| Public tests | 19/19 passed, with original and hybrid synthetic exercises completed |
+| Original reference table blocks | 15/15 matched |
+| Original rendering | 16 graphics rendered |
+| Independent scalar prediction metrics | 1,080/1,080 within absolute tolerance 1e-6 |
+| Full refit (18 diagnosis/setting/shoreline cohorts) | 13/14 output CSVs exactly matched as parsed values; seed-sensitivity CSV differed |
+| Identical-environment seed repeats | 20/20 model–seed pairs reproduced predictions and model bytes exactly |
 
-Both examples save their files in a new folder under `manuscript/examples/`. A completed run includes `complete.json` with output checksums.
+These checks use authorized prepared healthcare inputs. They establish analytic reconstruction and numerical verification, not independent re-extraction of the restricted source records, prospective predictive validation, or healthcare reporting-time availability. Keep underlying data and the private audit evidence in approved storage. The cross-environment seed discrepancy remains explicitly open.
 
-## Reported results to compare
+## 3. Reference comparisons (original manuscript)
 
-| Manuscript location | Respiratory ED results within 10 km |
+| Manuscript location | Respiratory ED within 10 km, original reference |
 | --- | --- |
-| Table 2 and Figure 5 | At the 75th-percentile joint contrast, RR 1.038 (95% CI 0.964–1.119) for the DLNM and 1.048 (0.980–1.120) for the GAM. |
-| Table S4 and graphical abstract | At the exploratory 90th-percentile joint contrast, the GAM RR was 1.082 (1.023–1.144) and reached 1.004 (0.971–1.038) with year–quarter intercepts and fixed smoothing penalties. |
-| Table 3 and Figure 7 | Mean Poisson deviance was 13.319 for historical seasonal rates, 16.224 for the expanded ZIP GAM, and 34.532 for expanded XGBoost. |
-| Table S5 and Figure 8 | Adding bloom predictors increased deviance by 4.24% for the archived XGBoost model pair and by 0.63% when retrained with the original seed. The ten paired refits ranged from −0.84% to +4.48% (median +0.80%). |
+| Table 2 and Figure 5 | Joint 75th percentile: DLNM RR 1.038 (0.964–1.119); GAM 1.048 (0.980–1.120). |
+| Table S4 and graphical abstract | Exploratory joint 90th percentile: GAM RR 1.082 (1.023–1.144); with year-quarter intercepts and fixed smoothing penalties, 1.004 (0.971–1.038). |
+| Table 3 and Figure 7 | Mean Poisson deviance: seasonal 13.319; expanded ZIP GAM 16.224; expanded original XGBoost 34.532. |
+| Table S5 and Figure 8 | Original saved pair: adding bloom changes deviance by +4.24%; original-seed refit +0.63%; 10 paired seed refits range −0.84 to +4.48%, median +0.80%. |
 
-A joint contrast sets the current and preceding quarter to the same bloom index and uses zero in both quarters as the reference. The 75th percentile is the primary contrast. The 90th percentile is exploratory. The archive’s `manuscript/OUTPUTS.md` links each manuscript item to the corresponding code and inputs.
+Joint contrast sets both lag 0 and lag 1 to the specified intensity vs both zero. The 75th percentile is primary; the 90th percentile is exploratory. These values are from the previously reviewed manuscript, not new hybrid estimates.
 
-## Full study reproduction
+## 4. Reproducibility caveat and investigation
 
-The authorized workflow covers 18 combinations of diagnosis group, care setting, and shoreline band. A rerun in the reference environment reproduced all 14 model-output CSVs at the level of parsed values. The rendering workflow generated 16 graphics and 15 editable table blocks. The GIS map in Figure 1 is a separate asset.
+`requirements.txt` pins the historic reference XGBoost 3.4.1 environment. `requirements_verified.txt` pins the independently exercised XGBoost 3.1.3 CPU environment. They are intentionally different. Use the historic environment when comparing against the historic random-seed results, and keep full receipts for both; never blend historical saved-booster results with new seed refits or relabel one as the other. The current full-refit workflow reruns all model families, whereas the targeted seed audit isolates the original 10-km ED paired settings, inputs and predictions. Repeatability on one environment does not guarantee identity between versions, compiler builds or hardware. A version-only controlled rerun with identical matrices and dependency versions is still needed to establish the cause of the historical seed mismatch.
 
-With authorized access to the study archive, use `check` to verify the reference files and tables, `render` to generate figures and tables from the archived summaries, and `refit` to reconstruct the samples and compare new results with the reference. Exact paths, dependencies, and tolerances are documented in `manuscript/METHODS.md` within the extracted archive. Access to hospital records and release of derived data require authorization from the data custodian.
+## 5. Separate exploratory hybrid extension
 
-The archived XGBoost models reproduced their saved prediction scores. An alternate software environment yielded a different series of seed refits. The cause remains unresolved, and Table S5 reports the archived models and paired retraining results separately.
+The original XGBoost underperformed historical seasonal rates. The separate respiratory-only extension uses a log seasonal expected-count base margin, categorical ZIP, geographic/historical rates, strict calendar lags and optional previous health counts, with 50 seeded parameter candidates, four shrinkage weights, and an explicit zero-correction fallback selected in expanding 2017–2021 validation folds. It scores the original 2022–2023 cohorts. Models with and without concentration features use matched information. Original saved models, association models and table hashes are unchanged.
+
+```bash
+python manuscript/review.py hybrid --source "/approved/study/ML Models(5).zip" --out "/approved/study/runs" --settings ED IN --bands 5 10 20 --trials 50 --jobs 4
+python manuscript/review.py adaptive --source "/approved/study/ML Models(5).zip" --out "/approved/study/runs" --settings ED IN --bands 10 --trials 50 --jobs 4
+```
+
+Use `requirements_verified.txt` to match the exercised new analysis. See `manuscript/hybrid/README.md`. The extension is not an independent prospective validation. The 2022–2023 scores had been inspected before the redesign. Rolling-prior-health experiments assume prior records are available; administrative release times have not been established. Stronger benchmarks (prior-year persistence and blended seasonal/prior-year rate) are shown. Report development-selected zero-weight fallback separately from the best strictly positive correction. Do not infer a causal red tide effect from prediction skill. Do not claim the gastrointestinal or neurological models were improved by the respiratory-only extension.
+
+## 6. Data and documentation
+
+The current public package contains code, simulated inputs and previously published rounded summary values only. The reviewed archive, fitted health-derived models, ZIP-quarter counts, individual records, private predictions and unpublished aggregate study results must remain in approved storage unless the data custodian specifically approves release. Verify the `AI_USE.md` and final manuscript before submission. 
